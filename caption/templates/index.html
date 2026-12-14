@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCaption</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-dot"></span>
+            AutoCaption
+        </div>
+    </nav>
+    
+    <main class="main">
+
+        <div class="container">
+
+            <!-- HEADER -->
+
+            <div class="heading">
+
+                <h1>
+                    Turn speech into captions.
+                </h1>
+
+                <p>
+                    Upload a video or audio file and get
+                    a ready-to-use SRT subtitle file.
+                </p>
+
+            </div>
+
+
+            <!-- APP CARD -->
+
+            <div class="card">
+
+                <!-- STATE 1 — UPLOAD -->
+
+                <div id="uploadState">
+
+                    <label class="upload-area" id="uploadArea" name="media_file" for="fileInput">
+
+                        <div class="upload-icon">
+                            ↑
+                        </div>
+
+                        <h2>
+                            Drop your file here
+                        </h2>
+
+                        <p>
+                            or click to choose a video or audio file
+                        </p>
+
+                        <form method="POST" enctype="multipart/form-data">
+
+                            {% csrf_token %}
+
+                            <input type="file" id="fileInput" accept="video/*,audio/*">
+
+                        </form>
+                    </label>
+
+
+                    <!-- SELECTED FILE -->
+
+                    <div class="file-preview" id="filePreview">
+
+                        <div class="file-info">
+
+                            <div class="file-icon">
+                                ♪
+                            </div>
+
+                            <div>
+
+                                <div class="file-name" id="fileName">
+                                    filename.mp4
+                                </div>
+
+                                <div class="file-size" id="fileSize">
+                                    0 MB
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="change-file" id="changeFile" type="button">
+                            Change
+                        </button>
+
+                    </div>
+
+
+                    <button class="button" id="generateButton" disabled>
+                        Generate captions →
+                    </button>
+
+                </div>
+
+
+                <!-- STATE 2 — PROCESSING -->
+
+                <div class="processing-state" id="processingState">
+
+                    <div class="spinner"></div>
+
+                    <h2>
+                        Creating your captions
+                    </h2>
+
+                    <p>
+                        Transcribing your audio...
+                    </p>
+
+                </div>
+
+
+                <!-- STATE 3 — COMPLETE -->
+
+                <div class="complete-state" id="completeState">
+
+                    <div class="success-icon">
+                        ✓
+                    </div>
+
+                    <h2>
+                        Your captions are ready
+                    </h2>
+
+                    <p id="completedFileName">
+                        Your SRT file has been created.
+                    </p>
+
+                    <a href="#" class="download-button" id="downloadButton" download="transcription.srt">
+                        Download SRT ↓
+                    </a>
+
+                    <a href="{% url 'home' %}" class="back-button"> ← Back</a>
+                </div>
+
+            </div>
+
+
+            <div class="footer">
+                SRT captions · Simple · Fast
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{% static 'script.js' %}"></script>
+
+</body>
+
+</html>
